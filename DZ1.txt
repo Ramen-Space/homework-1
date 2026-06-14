@@ -1,0 +1,86 @@
+Console.WriteLine("Введите шестизначное число: ");
+int number = int.Parse(Console.ReadLine());
+
+if (number < 100000 || number > 999999)
+{
+    Console.WriteLine("Ошибка: число должно быть шестизначным");
+}
+else
+{
+    Console.WriteLine("Введите номер первого разряда от 1 до 6: ");
+    int firstPosition = int.Parse(Console.ReadLine());
+
+    Console.WriteLine("Введите номер второго разряда от 1 до 6: ");
+    int secondPosition = int.Parse(Console.ReadLine());
+
+    int digit1 = number / 100000;
+    int digit2 = number / 10000 % 10;
+    int digit3 = number / 1000 % 10;
+    int digit4 = number / 100 % 10;
+    int digit5 = number / 10 % 10;
+    int digit6 = number % 10;
+
+    int firstDigit = 0;
+    int secondDigit = 0;
+
+    if (firstPosition == 1)
+        firstDigit = digit1;
+    else if (firstPosition == 2)
+        firstDigit = digit2;
+    else if (firstPosition == 3)
+        firstDigit = digit3;
+    else if (firstPosition == 4)
+        firstDigit = digit4;
+    else if (firstPosition == 5)
+        firstDigit = digit5;
+    else if (firstPosition == 6)
+        firstDigit = digit6;
+
+    if (secondPosition == 1)
+        secondDigit = digit1;
+    else if (secondPosition == 2)
+        secondDigit = digit2;
+    else if (secondPosition == 3)
+        secondDigit = digit3;
+    else if (secondPosition == 4)
+        secondDigit = digit4;
+    else if (secondPosition == 5)
+        secondDigit = digit5;
+    else if (secondPosition == 6)
+        secondDigit = digit6;
+
+    if (firstPosition == 1)
+        digit1 = secondDigit;
+    else if (firstPosition == 2)
+        digit2 = secondDigit;
+    else if (firstPosition == 3)
+        digit3 = secondDigit;
+    else if (firstPosition == 4)
+        digit4 = secondDigit;
+    else if (firstPosition == 5)
+        digit5 = secondDigit;
+    else if (firstPosition == 6)
+        digit6 = secondDigit;
+
+    if (secondPosition == 1)
+        digit1 = firstDigit;
+    else if (secondPosition == 2)
+        digit2 = firstDigit;
+    else if (secondPosition == 3)
+        digit3 = firstDigit;
+    else if (secondPosition == 4)
+        digit4 = firstDigit;
+    else if (secondPosition == 5)
+        digit5 = firstDigit;
+    else if (secondPosition == 6)
+        digit6 = firstDigit;
+
+    int result = digit1 * 100000
+               + digit2 * 10000
+               + digit3 * 1000
+               + digit4 * 100
+               + digit5 * 10
+               + digit6;
+
+    Console.WriteLine($"Результат: {result}");
+}
